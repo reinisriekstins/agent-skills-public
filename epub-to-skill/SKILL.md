@@ -120,6 +120,19 @@ Do not rewrite the template's "How to answer" or "Style" sections — they're th
 
 Package the folder (`SKILL.md` + `text/` + `images/`) as the skill.
 
+## Step 8 — Confirm the skill name
+
+The book slug is a fine default but a bad invocation name — the user types this. Ask, don't guess.
+
+Call `AskUserQuestion` with the book slug as the first option (labelled "(Recommended)"), plus 2–3 shorter alternatives derived from what the book is *for* (`negotiator`, `offers`) rather than its title. Keep the question to one.
+
+Apply the answer to **both** places, or the skill won't load under the name the user picked:
+
+1. Rename the corpus folder to the chosen name.
+2. Set `name:` in `<corpus>/SKILL.md` to the same value.
+
+Constraints: lowercase kebab-case, no spaces. If the user's answer isn't, slugify it and say so. `description:` keeps the book title + author regardless — that's the retrieval surface.
+
 ## Reusable checklist
 
 1. Unzip; read `toc.ncx`/`nav.xhtml` + `content.opf` spine for order and titles.
@@ -131,3 +144,4 @@ Package the folder (`SKILL.md` + `text/` + `images/`) as the skill.
 7. Delete non-essential files; prune unused images.
 8. Verify links/images/markup.
 9. Write `SKILL.md` (index pointer + citation rules + chapter map + real example citation); package.
+10. `AskUserQuestion` for the skill name (book slug = default); rename the folder **and** `name:` to match.
